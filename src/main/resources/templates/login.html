@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+<meta name="description"
+	content="Log in to your StylingWithMuskan account to book beauty services at home in Indore. Easy booking, secure access, and professional beauticians.">
+
+<head>
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M377BRC4G"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+
+	  gtag('config', 'G-2M377BRC4G');
+	</script>
+
+	<meta charset="ISO-8859-1">
+	<title>Login | Access Your Salon App Account - StylingWithMuskan</title>
+</head>
+
+<body>
+	<section>
+
+		<div class="container mt-5 p-5">
+			<div class="row">
+				<div class="col-md-6 p-5">
+					<img alt="" src="https://stylingwithmuskan.com/uploads/images/ecom.png" width="100%" height="400px">
+				</div>
+				<div class="col-md-6 mt-3 p-5">
+					<div class="card shadow p-3 mb-5 bg-body-tertiary rounded">
+						<div class="card-header">
+							<p class="fs-4 text-center">Login</p>
+							<div th:if="${param.error}" class="alert alert-danger text-center">
+
+								<th:block th:if="${session.SPRING_SECURITY_LAST_EXCEPTION!=null}">
+									[[${session.SPRING_SECURITY_LAST_EXCEPTION.message}]]
+								</th:block>
+
+
+
+							</div>
+
+							<div th:if="${param.logout}" class="alert alert-success">
+								Logout Sucessfully</div>
+						</div>
+						<div class="card-body">
+							<form action="/login" method="post">
+								<div class="mb-3">
+									<label class="form-label">Email</label> <input class="form-control" name="username"
+										type="email">
+								</div>
+
+								<div class="mb-3">
+									<label class="form-label">Password</label> <input class="form-control"
+										name="password" type="password">
+								</div>
+
+								<!-- Hidden field to store the FCM token -->
+								<input type="hidden" id="fcmToken" name="fcmToken" value="">
+								<button type="submit" class="btn text-white col-md-12"
+									style="background-color: hsl(353, 100%, 78%);">Login</button>
+							</form>
+						</div>
+
+						<div class="card-footer text-center">
+							<a href="/forgot-password" class="text-decoration-none" style="color: hsl(353, 100%, 78%);">Forgot Password</a><br>
+							Don't have an account ? <a href="/register" class="text-decoration-none" style="color: hsl(353, 100%, 78%);">Create
+								one </a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- Firebase and FCM script integration -->
+		<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+		<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-messaging.js"></script>
+
+		<script>
+			// Initialize Firebase
+			const firebaseConfig = {
+				apiKey: "AIzaSyD9WioUem1yZa5U-UZinZqhPUL2_q_5Gl8",
+				authDomain: "shopping-cart-spring-boot-main.firebaseapp.com",
+				projectId: "shopping-cart-spring-boot-main",
+				storageBucket: "shopping-cart-spring-boot-main.appspot.com",
+				messagingSenderId: "172256009577",
+				appId: "1:172256009577:web:af7ae967fdf7c6ca87f1f8",
+				measurementId: "G-2M377BRC4G"
+			};
+			firebase.initializeApp(firebaseConfig);
+
+			// Request permission for notifications and get the FCM token
+			firebase.messaging().requestPermission()
+				.then(() => {
+					console.log("Notification permission granted.");
+					return firebase.messaging().getToken();
+				})
+				.then((token) => {
+					console.log("FCM Token:", token);
+					// Store the FCM token in the hidden input field
+					document.getElementById('fcmToken').value = token;
+				})
+				.catch((err) => {
+					console.error("Unable to get permission to notify.", err);
+				});
+		</script>
+	</section>
+</body>
+
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base::layout(~{::section})}">
+<head>
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M377BRC4G"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+
+	  gtag('config', 'G-2M377BRC4G');
+	</script>
+<meta charset="ISO-8859-1">
+<title>Styling With Muskan</title>
+</head>
+<body>
+	<section style="padding-top: 0;">
+		<div class="container-fluid">
+			<div class="card card-sh">
+				<div class="card-header text-center">
+					<p class="fs-4">Cart Page</p>
+
+					<!-- Success Message -->
+					<th:block th:if="${session.succMsg}">
+						<p class="text-success fw-bold">[[${session.succMsg}]]</p>
+					</th:block>
+
+					<!-- Error Message -->
+					<th:block th:if="${session.errorMsg}">
+						<p class="text-danger fw-bold">[[${session.errorMsg}]]</p>
+					</th:block>
+
+					<!-- Remove Session Message (Only Once) -->
+					<th:block th:text="${@commnServiceImpl.removeSessionMessage()}"></th:block>
+				</div>
+
+				<div class="card-body">
+					<table class="table table-bordered text-center align-middle">
+						<thead class="table-dark">
+							<tr>
+								<th scope="col">Sl No</th>
+								<th scope="col">Image</th>
+								<th scope="col">Product Name</th>
+								<th scope="col">Price</th>
+								<th scope="col">Quantity</th>
+								<th scope="col">Total Price</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr th:each="cart, c : ${carts}">
+								<th scope="row">[[${c.count}]]</th>
+								<td>
+									<img th:src="@{'/uploads/images/products/'+${cart.product.image}}" 
+										class="img-fluid rounded" width="70px" height="70px">
+								</td>
+								<td>[[${cart.product.title}]]</td>
+								<td>&#8377; [[${cart.product.discountPrice}]]</td>
+								<td class="text-center">
+									<a th:href="@{'/user/cartQuantityUpdate?sy=de&cid='+${cart.id}}" class="btn btn-sm btn-outline-secondary">
+										<i class="fa-solid fa-minus"></i>
+									</a>
+									<span class="mx-2">[[${cart.quantity}]]</span>
+									<a th:href="@{'/user/cartQuantityUpdate?sy=in&cid='+${cart.id}}" class="btn btn-sm btn-outline-secondary">
+										<i class="fa-solid fa-plus"></i>
+									</a>
+								</td>
+								<td class="fw-bold">&#8377; [[${cart.totalPrice}]]</td>
+							</tr>
+
+							<!-- Total Price Row -->
+							<tr class="table-warning">
+								<td colspan="4"></td>
+								<td class="fw-bold">Total Price</td>
+								<td class="fw-bold">&#8377; [[${totalOrderPrice}]]</td>
+							</tr>
+						</tbody>
+					</table>
+
+					<!-- Proceed to Payment Button -->
+					<div class="text-center mt-3">
+						<a href="/user/timeslots/page" class="btn btn-lg btn-warning fw-bold">
+							Proceed to Payment
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Directions Example</title>
+    <link href="https://api.mapbox.com/mapbox-gl-js/v2.10.0/mapbox-gl.css" rel="stylesheet" />
+    <style>
+        body { margin: 0; padding: 0; }
+        #map { width: 100%; height: 400px; }
+        #loading { 
+            position: absolute; 
+            top: 50%; 
+            left: 50%; 
+            transform: translate(-50%, -50%);
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hidden input fields for storing customer coordinates -->
+    <input type="hidden" id="customerLatitude" th:value="${customerLatitude != null ? customerLatitude : 0}" />
+    <input type="hidden" id="customerLongitude" th:value="${customerLongitude != null ? customerLongitude : 0}" />
+
+    <div id="map"></div>
+    <div id="loading">Fetching directions...</div>
+
+    <script src="https://api.mapbox.com/mapbox-gl-js/v2.10.0/mapbox-gl.js"></script>
+    <script>
+        mapboxgl.accessToken = 'pk.eyJ1Ijoicm91bmFrZ3VwdGEtMTIzIiwiYSI6ImNtMmVidmRhajB0ajAyanM3Zzk2ZzlqaXcifQ.BukNrgbHQaAR_w3fIvQWsA';
+		const map = new mapboxgl.Map({
+		    container: 'map',
+		    style: 'mapbox://styles/mapbox/streets-v11',
+		    center: [75.8577, 22.7196], // Set Indore as the default location
+		    zoom: 12
+		});
+
+        const loadingElement = document.getElementById('loading');
+
+        // Function to fetch directions and add them to the map
+        function getDirections(startCoords, endCoords) {
+            const url = `https://api.mapbox.com/directions/v5/mapbox/driving/${startCoords.lng},${startCoords.lat};${endCoords.lng},${endCoords.lat}?geometries=geojson&access_token=${mapboxgl.accessToken}`;
+            
+            loadingElement.style.display = 'block'; // Show loading spinner
+
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    const route = data.routes[0].geometry.coordinates;
+                    const geojson = {
+                        type: 'Feature',
+                        properties: {},
+                        geometry: {
+                            type: 'LineString',
+                            coordinates: route
+                        }
+                    };
+
+                    // Remove existing route if it exists
+                    if (map.getLayer('route')) {
+                        map.removeLayer('route');
+                        map.removeSource('route');
+                    }
+
+                    // Add the new route to the map
+                    map.addLayer({
+                        id: 'route',
+                        type: 'line',
+                        source: {
+                            type: 'geojson',
+                            data: geojson
+                        },
+                        layout: {
+                            'line-join': 'round',
+                            'line-cap': 'round'
+                        },
+                        paint: {
+                            'line-color': '#888',
+                            'line-width': 8
+                        }
+                    });
+
+                    // Add the start and end markers
+                    new mapboxgl.Marker().setLngLat(startCoords).addTo(map);
+                    new mapboxgl.Marker().setLngLat(endCoords).addTo(map);
+                })
+                .catch(error => {
+                    console.error('Error fetching directions:', error);
+                    alert('Failed to fetch directions. Please try again.');
+                })
+                .finally(() => {
+                    loadingElement.style.display = 'none'; // Hide loading spinner
+                });
+        }
+
+        // Get customer coordinates from hidden fields
+        const customerLatitude = parseFloat(document.getElementById('customerLatitude').value);
+        const customerLongitude = parseFloat(document.getElementById('customerLongitude').value);
+
+        // Check if customer coordinates are valid (not defaulting to 0)
+        if (customerLatitude === 0 || customerLongitude === 0) {
+            alert('Invalid customer location. Please try again.');
+        } else {
+            const customerCoords = {
+                lat: customerLatitude,
+                lng: customerLongitude
+            };
+
+            // Get service provider's real-time location
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(position => {
+                    const serviceProviderCoords = {
+                        lat: position.coords.latitude,
+                        lng: position.coords.longitude
+                    };
+
+                    // Fetch and display directions from service provider to customer
+                    getDirections(serviceProviderCoords, customerCoords);
+                }, error => {
+                    console.error("Error fetching location: ", error);
+                    alert('Unable to retrieve your location. Please enable location services and try again.');
+                });
+            } else {
+                alert('Geolocation is not supported by this browser.');
+            }
+        }
+    </script>
+</body>
+</html>

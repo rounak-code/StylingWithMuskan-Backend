@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-2M377BRC4G"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+
+	  gtag('config', 'G-2M377BRC4G');
+	</script>
+	<title>Order Form with Mapbox Address Autocomplete and Location</title>
+	<meta charset="UTF-8">
+	<link rel="stylesheet" href="/css/styles.css">
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+
+	<!-- Mapbox CSS -->
+	<link href="https://api.mapbox.com/mapbox-gl-js/v2.10.0/mapbox-gl.css" rel="stylesheet" />
+	<link href="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-geocoder/v4.7.2/mapbox-gl-geocoder.css"
+		rel="stylesheet" />
+
+	<!-- Custom CSS -->
+	<style>
+		#map {
+			height: 300px;
+			width: 100%;
+		}
+
+		#geocoder-container {
+			margin-top: 10px;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="container mt-5">
+		<h1>Order Form</h1>
+
+		<!-- Date Selection Form -->
+		<form action="/user/timeslots/page" method="get" onsubmit="return validateDate()">
+			<label for="date">Select Date:</label>
+			<input type="date" id="date" name="date" th:value="${selectedDate}" required>
+			<button type="submit" class="btn" style="background-color: hsl(353, 100%, 78%);">Search</button>
+		</form>
+
+		<!-- Time Slot Selection Dropdown -->
+		<div class="mt-4">
+			<label for="timeSlot">Available Time Slot:</label>
+			<select id="time" name="time" class="form-control" required>
+				<option value="" disabled selected>--Select Available Time Slot--</option>
+				<option th:each="slot : ${startTimes}" th:if="${slot.available}" th:value="${slot.startTime}"
+					th:text="${slot.startTime}"></option>
+			</select>
+		</div>
+		<button type="button" class="btn btn-info" onclick="getLocation()">Get Current Location</button>
+
+		<!-- Geocoder Container -->
+		<div id="geocoder-container"></div>
+
+		<!-- Optional Map Display -->
+		<div id="map"></div>
+
+		<!--<form action="/user/save-order" method="post">-->
+			<form id="order-form" action="/user/save-order" method="post" onsubmit="return handleFormSubmit(event)">
+			<div class="row">
+
+				<!-- Hidden fields for date and time to send with order -->
+				<input type="hidden" name="date" th:value="${selectedDate}" />
+				<input type="hidden" name="time" id="hiddenTime" />
+				<!-- Hidden fields for latitude and longitude -->
+				<input type="hidden" name="latitude" id="latitude" />
+				<input type="hidden" name="longitude" id="longitude" />
+				<div class="col-md-6">
+					<p class="text-center fs-4">Billing Address</p>
+					<hr>
+					<!-- Address Autocomplete Field -->
+					<div class="mb-3">
+						<label for="address">Address (with Autocomplete)</label>
+						<input type="text" name="address" id="address" class="form-control"
+							placeholder="Start typing your address..." required>
+					</div>
+					<div class="mb-3">
+						<label>First Name</label>
+						<input type="text" name="firstName" required class="form-control">
+					</div>
+					<div class="mb-3">
+						<label>Last Name</label>
+						<input type="text" name="lastName" required class="form-control">
+					</div>
+					<div class="mb-3">
+						<label>Email</label>
+						<input type="email" name="email" required class="form-control">
+					</div>
+					<div class="mb-3">
+						<label>Mobile Number</label>
+						<input type="text" name="mobileNo" required class="form-control">
+					</div>
+					<div class="mb-3">
+						<label>City</label>
+						<input type="text" name="city" id="city" required class="form-control">
+					</div>
+					<div class="mb-3">
+						<label>State</label>
+						<input type="text" name="state" id="state" required class="form-control">
+					</div>
+					<div class="mb-3">
+						<label>Pincode</label>
+						<input type="number" name="pincode" id="pincode" required class="form-control">
+					</div>
+				</div>
+				<div class="col-md-6">
+					<p class="text-center fs-4">Payment Type</p>
+					<hr>
+					<div class="card">
+						<div class="card-body">
+							<table class="table table-borderless">
+								<tbody>
+									<tr>
+										<td>Total Price</td>
+										<td>:</td>
+										<td>&#8377; [[${orderPrice}]]</td>
+									</tr>
+									<tr>
+										<td>Delivery Fee</td>
+										<td>:</td>
+										<td>&#8377; 0</td>
+									</tr>
+									<tr>
+										<td>Tax</td>
+										<td>:</td>
+										<td>&#8377; 0</td>
+									</tr>
+									<tr class="border-top">
+										<td>Total Order Price</td>
+										<td>:</td>
+										<td>&#8377; [[${totalOrderPrice}]]</td>
+									</tr>
+								</tbody>
+							</table>
+							<!-- Payment Details & Submit -->
+							<!--<div class="mb-3">
+								<label>Select Payment Type</label>
+								<select required name="paymentType" class="form-control">
+									<option value="" disabled selected>--select--</option>
+									<option value="COD">Cash On Delivery</option>
+									<option value="ONLINE">Online Payment</option>
+								</select>
+							</div>-->
+							<!-- Payment Details -->
+							 <div class="mb-3">
+							     <label>Select Payment Type</label>
+							     <select required name="paymentType" id="paymentType" class="form-control">
+							         <option value="" disabled selected>--select--</option>
+							         <option value="COD">Cash On Delivery</option>
+							         <option value="ONLINE">Online Payment</option>
+							     </select>
+							 </div>
+							<button type="submit" class="btn text-white col-md-12" style="background-color: hsl(353, 100%, 78%);">Place Order</button>
+						</div>
+						<input type="hidden" id="totalOrderPrice" name="totalOrderPrice" th:value="${totalOrderPrice}" />
+						<input type="hidden" id="userId" name="userId" th:value="${userId}" />
+
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+
+	<!-- JQuery, Bootstrap, and Mapbox JS -->
+	<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.11.0/umd/popper.min.js"></script>
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+	<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+	<!-- Mapbox JS and Geocoder -->
+	<script src="https://api.mapbox.com/mapbox-gl-js/v2.10.0/mapbox-gl.js"></script>
+	<script
+		src="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-geocoder/v4.7.2/mapbox-gl-geocoder.min.js"></script>
+
+	<script>
+		// Mapbox public token
+		mapboxgl.accessToken = 'pk.eyJ1Ijoicm91bmFrZ3VwdGEtMTIzIiwiYSI6ImNtMmVidmRhajB0ajAyanM3Zzk2ZzlqaXcifQ.BukNrgbHQaAR_w3fIvQWsA';
+		function handleFormSubmit(event) {
+		       event.preventDefault(); // Prevent the form from submitting immediately
+
+		       const paymentType = document.getElementById('paymentType').value;
+
+		       if (paymentType === 'COD') {
+		           // Proceed with the usual form submission for COD
+		           document.getElementById('order-form').submit();
+			   } else if (paymentType === 'ONLINE') {
+			       // Fetch order details from the backend and trigger Razorpay
+				   // Get value from an input field
+				   const totalOrderPriceInput = document.getElementById("totalOrderPrice");
+				   const userIdInput = document.getElementById("userId");
+
+				   if (!totalOrderPriceInput || !userIdInput) {
+				       console.error("Required input fields are missing.");
+				       return;
+				   }
+
+				   const totalOrderPrice = parseInt(totalOrderPriceInput.value, 10);
+				   const userId = userIdInput.value;
+				   console.log("Total Order Price:", totalOrderPrice);  // Log to ensure it's a valid number
+				   console.log("User ID:", userId); 
+			       // Properly use template literals in the fetch URL
+			       fetch(`/api/payment/create-order?amount=${totalOrderPrice}&currency=INR&receipt=12345&userId=${userId}`)
+			           .then(response => response.json())
+			           .then(data => {
+			               const options = {
+			                   key: "rzp_live_RLz34UAgmaUrJA", // Your Razorpay public API key
+			                   amount: data.amount, // Amount in paise
+			                   currency: "INR",
+			                   name: "Styling with Muskan",
+			                   description: "Test Transaction",
+			                   order_id: data.orderId, // Order ID from the backend
+			                   handler: function(response) {
+			                       // Once payment is successful, submit the form
+			                       // Include the Razorpay payment details in your form submission
+			                       document.getElementById('order-form').submit();
+			                   },
+			                   prefill: {
+			                       name: "Customer Name",
+			                       email: "customer@example.com",
+			                       contact: "9999999999",
+			                   },
+			                   theme: {
+			                       color: "#3399cc",
+			                   },
+			               };
+
+			               const rzp = new Razorpay(options);
+			               rzp.open();
+			           })
+			           .catch(error => console.error('Error:', error));
+			   }
+		   }
+		// Initialize map
+		var map = new mapboxgl.Map({
+			container: 'map',
+			style: 'mapbox://styles/mapbox/streets-v11',
+			center: [75.8577, 22.7196], // Default to Indore
+			zoom: 12
+		});
+
+		// Add Mapbox Geocoder for autocomplete and attach to container
+		var geocoder = new MapboxGeocoder({
+			accessToken: mapboxgl.accessToken,
+			mapboxgl: mapboxgl,
+			placeholder: "Start typing your address...",
+			marker: false // Disable default marker
+		});
+
+		document.getElementById('geocoder-container').appendChild(geocoder.onAdd(map));
+
+		// Event listener for when a suggestion is selected
+		geocoder.on('result', function (e) {
+			const address = e.result.place_name;
+			document.getElementById('address').value = address; // Hidden field for address
+
+			// Assuming city, state, and pincode are handled separately as shown
+		});
+
+		// When the user selects the time slot
+		document.getElementById('time').addEventListener('change', function () {
+			const selectedTime = this.value;
+			document.getElementById('hiddenTime').value = selectedTime; // Hidden field for time
+		});
+
+		// Reverse Geocoding: Get current location and display on the map
+		function getLocation() {
+			if (navigator.geolocation) {
+				navigator.geolocation.getCurrentPosition(showPosition, showError);
+			} else {
+				alert("Geolocation is not supported by this browser.");
+			}
+		}
+
+		// Show user's current location on the map and fill address fields
+		function showPosition(position) {
+			var lat = position.coords.latitude;
+			var lon = position.coords.longitude;
+
+			// Set map center and add marker
+			map.setCenter([lon, lat]);
+			var marker;  // Declare globally
+			if (marker) marker.remove();  // Remove previous marker if it exists
+			marker = new mapboxgl.Marker().setLngLat([lon, lat]).addTo(map);
+
+			// Update hidden latitude and longitude fields
+			document.getElementById('latitude').value = lat;
+			document.getElementById('longitude').value = lon;
+			
+			// Fetch address using reverse geocoding
+			var apiUrl = `https://api.mapbox.com/geocoding/v5/mapbox.places/${lon},${lat}.json?access_token=${mapboxgl.accessToken}`;
+
+			fetch(apiUrl)
+				.then(response => response.json())
+				.then(data => {
+					const place = data.features[0].place_name;
+					const components = data.features[0].context;
+
+					// Fill the form fields
+					document.getElementById('address').value = place;
+					components.forEach((item) => {
+						if (item.id.includes("place")) {
+							document.getElementById('city').value = item.text;
+						} else if (item.id.includes("region")) {
+							document.getElementById('state').value = item.text;
+						} else if (item.id.includes("postcode")) {
+							document.getElementById('pincode').value = item.text;
+						}
+					});
+				})
+				.catch(error => {
+					console.error('Error fetching location data:', error);
+					alert('Could not retrieve address from location.');
+				});
+		}
+
+		function showError(error) {
+			switch (error.code) {
+				case error.PERMISSION_DENIED:
+					alert("User denied the request for Geolocation.");
+					break;
+				case error.POSITION_UNAVAILABLE:
+					alert("Location information is unavailable.");
+					break;
+				case error.TIMEOUT:
+					alert("The request to get user location timed out.");
+					break;
+				case error.UNKNOWN_ERROR:
+					alert("An unknown error occurred.");
+					break;
+			}
+		}
+
+		// Map click event to select a location
+		map.on('click', function (e) {
+			var coordinates = e.lngLat;
+			// Set marker at the clicked location
+			new mapboxgl.Marker().setLngLat(coordinates).addTo(map);
+
+			// Update hidden latitude and longitude fields
+			  document.getElementById('latitude').value = coordinates.lat;
+			  document.getElementById('longitude').value = coordinates.lng;
+
+			// Fetch address using reverse geocoding
+			var apiUrl = `https://api.mapbox.com/geocoding/v5/mapbox.places/${coordinates.lng},${coordinates.lat}.json?access_token=${mapboxgl.accessToken}`;
+
+			fetch(apiUrl)
+				.then(response => response.json())
+				.then(data => {
+					const place = data.features[0].place_name;
+					const components = data.features[0].context;
+
+					// Fill the form fields
+					document.getElementById('address').value = place;
+					components.forEach((item) => {
+						if (item.id.includes("place")) {
+							document.getElementById('city').value = item.text;
+						} else if (item.id.includes("region")) {
+							document.getElementById('state').value = item.text;
+						} else if (item.id.includes("postcode")) {
+							document.getElementById('pincode').value = item.text;
+						}
+					});
+				})
+				.catch(error => {
+					console.error('Error fetching location data:', error);
+					alert('Could not retrieve address from location.');
+				});
+		});
+		
+	</script>
+</body>
+
+</html>

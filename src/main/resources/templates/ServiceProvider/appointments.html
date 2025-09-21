@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointments</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/serviceProvider.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="my-4 d-flex justify-content-between align-items-center">
+            <a href="/ServiceProvider/" class="btn btn-primary">← Back to Dashboard</a>
+            <h1 class="mt-3">Appointments</h1>
+        </header>
+
+        <!-- Success and Error Messages -->
+        <div th:if="${session.succMsg}" class="alert alert-success text-center" role="alert">
+            [[${session.succMsg}]]
+        </div>
+        <div th:if="${session.errorMsg}" class="alert alert-danger text-center" role="alert">
+            [[${session.errorMsg}]]
+        </div>
+
+        <!-- Appointments Table -->
+        <table class="table table-bordered table-hover">
+            <thead class="thead-light">
+                <tr>
+                    <th>Order Details</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Client</th>
+                    <th>Status</th>
+                    <th>Direction</th>
+                    <th>Chat</th>
+                    <th>OTP Verification</th>
+                    <th>Actions</th> <!-- New column for Accept/Reject -->
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="appointment : ${orders}">
+                    <td>
+                        <strong>Name:</strong> [[${appointment.orderAddress.firstName}]] [[${appointment.orderAddress.lastName}]]<br>
+                        <strong>Address:</strong> [[${appointment.orderAddress.address}]], [[${appointment.orderAddress.city}]], 
+                        [[${appointment.orderAddress.state}]] - [[${appointment.orderAddress.pincode}]]
+                    </td>
+                    <td>[[${appointment.date}]]</td>
+                    <td>[[${appointment.time}]]</td>
+                    <td>[[${appointment.orderAddress.firstName}]]</td>
+                    <td>[[${appointment.status}]]</td>
+                    <td>
+                        <a th:href="@{'/Direction?id=' + ${appointment.id}}" class="btn btn-success btn-block">Direction</a>
+                    </td>
+                    <td>
+                        <a th:href="@{'/serviceproviderschat?id=' + ${appointment.id}}" class="btn btn-info btn-block">Chat</a>
+                    </td>
+                    <td>
+                        <!-- OTP Verification Form -->
+                        <form action="/ServiceProvider/verify-otp" method="post" class="form-inline">
+                            <div class="form-group">
+                                <input type="text" class="form-control" name="otp" placeholder="Enter OTP" required>
+                            </div>
+                            <input type="hidden" name="id" th:value="${appointment.id}">
+                            <button class="btn btn-warning ml-2">Verify OTP</button>
+                        </form>
+                    </td>
+                    <td>
+                        <!-- Accept and Reject buttons (only if the status is Pending) -->
+                        <form th:action="@{/ServiceProvider/confirm-appointment-status}" method="post" class="form-inline">
+                            <input type="hidden" name="id" th:value="${appointment.id}">
+                            <button type="submit" class="btn btn-success" th:if="${appointment.status == 'Pending'}">Accept</button>
+                        </form>
+
+                        <form th:action="@{/ServiceProvider/reject-appointment-status}" method="post" class="form-inline">
+                            <input type="hidden" name="id" th:value="${appointment.id}">
+                            <button type="submit" class="btn btn-danger" th:if="${appointment.status == 'Pending'}">Reject</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Optional JS and Bootstrap Scripts -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>

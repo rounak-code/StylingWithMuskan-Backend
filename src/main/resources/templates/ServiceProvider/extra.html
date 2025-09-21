@@ -1,0 +1,101 @@
+<!-- src/main/resources/templates/dashboard.html -->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Service Provider Dashboard</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="container-fluid">
+            <div class="row">
+                <!-- Sidebar -->
+                <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-light sidebar">
+                    <div class="position-sticky">
+                        <h4 class="text-center my-3 text-dark">Service Provider</h4>
+                        <ul class="nav flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" href="/ServiceProvider/profile" th:href="@{/ServiceProvider/profile}">Profile</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" href="/ServiceProvider/appointments" th:href="@{/ServiceProvider/appointments}">Appointments</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" href="/ServiceProvider/services" th:href="@{/ServiceProvider/services}">Services</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" href="/ServiceProvider/payments" th:href="@{/ServiceProvider/payments}">Payments</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" href="/ServiceProvider/settings" th:href="@{/ServiceProvider/settings}">Settings</a>
+                            </li>
+                            <li class="nav-item mt-3">
+                                <a class="nav-link text-danger" href="/logout" th:href="@{/logout}">Logout</a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+
+                <!-- Main content -->
+                <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-4">
+                    <th:block th:if="${user != null}">
+                        <header class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">Welcome, [[${user.name}]]</h1>
+                            <div class="date-time">
+                                <span id="current-date"></span>
+                                <span id="current-time"></span>
+                            </div>
+                        </header>
+                    </th:block>
+                    <!-- Dashboard Overview Section -->
+                    <section class="overview row">
+                        <div class="col-md-4">
+                            <div class="card shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title">Upcoming Appointments</h5>
+                                    <p class="card-text">You have [[${upcomingAppointments}]] appointments this week.</p>
+                                    <a href="/ServiceProvider/appointments" class="btn btn-primary">View Appointments</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title">Recent Activities</h5>
+                                    <p class="card-text">[[${recentActivities}]] services completed today.</p>
+                                    <a href="/ServiceProvider/services" class="btn btn-primary">View Services</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title">Pending Payments</h5>
+                                    <p class="card-text">$[[${pendingPayments}]] in pending payments.</p>
+                                    <a href="/ServiceProvider/payments" class="btn btn-primary">View Payments</a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </div>
+
+        <script>
+            // Script to display current date and time
+            document.addEventListener('DOMContentLoaded', function() {
+                const dateElement = document.getElementById('current-date');
+                const timeElement = document.getElementById('current-time');
+
+                function updateDateTime() {
+                    const now = new Date();
+                    dateElement.textContent = now.toLocaleDateString();
+                    timeElement.textContent = now.toLocaleTimeString();
+                }
+
+                setInterval(updateDateTime, 1000); // Update every second
+                updateDateTime(); // Initial call
+            });
+        </script>
+    </th:block>
+</body>
+</html>

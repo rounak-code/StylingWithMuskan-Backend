@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>StylingWithMuskan - eCommerce Website</title>
+
+	<!--
+    - favicon
+  -->
+	<link rel="icon" type="image/x-icon" href="https://stylingwithmuskan.com/uploads/images/favicon.ico">
+	<link rel="apple-touch-icon" sizes="180x180" href="https://stylingwithmuskan.com/uploads/images/image-180x180.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="https://stylingwithmuskan.com/uploads/images/image-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="https://stylingwithmuskan.com/uploads/images/image-16x16.png">
+	<link rel="manifest" href="https://stylingwithmuskan.com/uploads/images/site.webmanifest">
+	<link rel="shortcut icon" href="https://stylingwithmuskan.com/uploads/images/favicon.ico" type="image/x-icon">
+
+	<!--
+    - custom css link
+  -->
+	<link rel="stylesheet" href="./assets/css/style-prefix.css">
+
+	<!--
+    - google font link
+  -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+		rel="stylesheet">
+
+</head>
+
+<body>
+
+
+	<div class="overlay" data-overlay></div>
+
+	<!--
+    - MODAL
+  -->
+
+	<!--<div class="modal" data-modal>
+
+		<div class="modal-close-overlay" data-modal-overlay></div>
+
+		<div class="modal-content">
+
+			<button class="modal-close-btn" data-modal-close>
+				<ion-icon name="close-outline"></ion-icon>
+			</button>
+
+			<div class="newsletter-img">
+				<img src="./assets/images/newsletter.png" alt="subscribe newsletter" width="400" height="400">
+			</div>
+
+			<div class="newsletter">
+
+				<form action="#">
+
+					<div class="newsletter-header">
+
+						<h3 class="newsletter-title">Subscribe Newsletter.</h3>
+
+						<p class="newsletter-desc">
+							Subscribe the <b>StylingWithMuskan</b> to get latest products and discount update.
+						</p>
+
+					</div>
+
+					<input type="email" name="email" class="email-field" placeholder="Email Address" required>
+
+					<button type="submit" class="btn-newsletter">Subscribe</button>
+
+				</form>
+
+			</div>
+
+		</div>
+
+	</div>-->
+
+
+
+
+
+	<!--
+    - NOTIFICATION TOAST
+  -->
+
+	<!--<div class="notification-toast" data-toast>
+
+		<button class="toast-close-btn" data-toast-close>
+			<ion-icon name="close-outline"></ion-icon>
+		</button>
+
+		<div class="toast-banner">
+			<img src="./assets/images/products/jewellery-1.jpg" alt="Rose Gold Earrings" width="80" height="70">
+		</div>
+
+		<div class="toast-detail">
+
+			<p class="toast-message">
+				Someone in new just bought
+			</p>
+
+			<p class="toast-title">
+				Rose Gold Earrings
+			</p>
+
+			<p class="toast-meta">
+				<time datetime="PT2M">2 Minutes</time> ago
+			</p>
+
+		</div>
+
+	</div>-->
+
+
+
+
+
+	<!--
+    - HEADER
+  -->
+
+	<header>
+
+		<div class="header-top">
+
+			<div class="container">
+
+				<ul class="header-social-container">
+
+					<li>
+						<a href="#" class="social-link">
+							<ion-icon name="logo-facebook"></ion-icon>
+						</a>
+					</li>
+
+					<li>
+						<a href="#" class="social-link">
+							<ion-icon name="logo-twitter"></ion-icon>
+						</a>
+					</li>
+
+					<li>
+						<a href="https://www.instagram.com/styling_with_muskan/" class="social-link">
+							<ion-icon name="logo-instagram"></ion-icon>
+						</a>
+					</li>
+
+					<!--<li>
+						<a href="#" class="social-link">
+							<ion-icon name="logo-linkedin"></ion-icon>
+						</a>
+					</li>-->
+
+				</ul>
+
+				<div class="header-alert-news">
+					<p>
+						<b>No Travel Charges,
+							Just Beauty at Home</b>
+					</p>
+				</div>
+
+				<!--	<div class="header-top-actions">
+
+					<select name="currency">
+
+						<option value="usd">USD &dollar;</option>
+						<option value="eur">EUR &euro;</option>
+
+					</select>
+
+					<select name="language">
+
+						<option value="en-US">English</option>
+						<option value="es-ES">Espa&ntilde;ol</option>
+						<option value="fr">Fran&ccedil;ais</option>
+
+					</select>
+
+				</div>-->
+
+			</div>
+
+		</div>
+
+		<div class="header-main" style="background-color: hsl(353, 100%, 78%);">
+
+			<div class="container">
+
+				<a href="#" class="header-logo">
+					<img src="../assets/images/logo/logo.png" alt="Anon's logo" width="120" height="36">
+				</a>
+
+				<div class="header-search-container">
+					<form th:action="@{/productss}" method="get">
+						<div class="input-group">
+							<!-- The input field for search -->
+							<!--<input type="text" class="form-control" name="ch" placeholder="Search products" th:value="${paramValue}">
+						                    -->
+							<input type="search" name="search" class="search-field"
+								placeholder="Enter your product name..." th:value="${paramValue}">
+							<!-- Submit button -->
+							<!-- <button type="submit" class="btn btn-light text-dark ms-3 col-md-2">
+						                        <i class="fa-solid fa-magnifying-glass"></i> Search
+						                    </button>-->
+							<button class="search-btn">
+								<ion-icon name="search-outline"></ion-icon>
+							</button>
+						</div>
+					</form>
+				</div>
+
+				<div class="header-user-actions">
+					<th:block th:if="${user==null}">
+						<a href="/signin">
+							<button class="action-btn">
+								<ion-icon name="person-outline"></ion-icon>
+							</button></a>
+					</th:block>
+					<th:block th:unless="${user==null}">
+						<a href="/user/cart">
+							<button class="action-btn">
+								<ion-icon name="person-outline"></ion-icon>
+							</button></a>
+					</th:block>
+					<th:block th:if="${user==null}">
+						<a href="/signin">
+							<button class="action-btn">
+								<ion-icon name="heart-outline"></ion-icon>
+								<span class="count">0</span>
+							</button></a>
+					</th:block>
+					<th:block th:unless="${user==null}">
+						<a href="/user/cart">
+							<button class="action-btn">
+								<ion-icon name="heart-outline"></ion-icon>
+								<span class="count">0</span>
+							</button></a>
+					</th:block>
+					<th:block th:if="${user==null}">
+						<a href="/signin">
+							<button class="action-btn">
+								<ion-icon name="bag-handle-outline"></ion-icon>
+								<span class="count">0</span>
+							</button></a>
+					</th:block>
+					<th:block th:unless="${user==null}">
+						<a href="/user/user-orders">
+							<button class="action-btn">
+								<ion-icon name="bag-handle-outline"></ion-icon>
+								<span class="count">0</span>
+							</button></a>
+					</th:block>
+
+				</div>
+
+			</div>
+
+		</div>
+
+		<nav class="desktop-navigation-menu">
+
+			<div class="container">
+
+				<ul class="desktop-menu-category-list">
+
+					<li class="menu-category">
+						<a href="#" class="menu-title">Home</a>
+					</li>
+
+					<li class="menu-category">
+						<a href="#" class="menu-title">Categories</a>
+
+						<div class="dropdown-panel">
+
+							<ul class="dropdown-panel-list" th:each="c : ${categorys}">
+
+								<li class="menu-title">
+									<a th:href="@{'/products?category='+${c.name}}">[[${c.name}]]</a>
+								</li>
+
+								<li class="panel-list-item" th:each="p, iterStat : ${products}"
+									th:if="${p.category == c.name }">
+									<a th:href="@{'/product/'+ ${p.id}}">[[${p.title}]]</a>
+								</li>
+
+
+
+								<!-- <li class="panel-list-item">
+                  <a href="#">
+                    <img src="./assets/images/electronics-banner-1.jpg" alt="headphone collection" width="250"
+                      height="119">
+                  </a>
+                </li>-->
+
+							</ul>
+
+						</div>
+					</li>
+					<li class="menu-category">
+						<a href="#" class="menu-title">Blog</a>
+					</li>
+
+					<li class="menu-category">
+						<a href="#" class="menu-title">Hot Offers</a>
+					</li>
+
+				</ul>
+
+			</div>
+
+		</nav>
+
+		<div class="mobile-bottom-navigation">
+
+			<button class="action-btn" data-mobile-menu-open-btn>
+				<ion-icon name="menu-outline"></ion-icon>
+			</button>
+
+			<button class="action-btn">
+				<ion-icon name="bag-handle-outline"></ion-icon>
+
+				<span class="count">0</span>
+			</button>
+
+			<button class="action-btn">
+				<ion-icon name="home-outline"></ion-icon>
+			</button>
+
+			<button class="action-btn">
+				<ion-icon name="heart-outline"></ion-icon>
+
+				<span class="count">0</span>
+			</button>
+
+			<button class="action-btn" data-mobile-menu-open-btn>
+				<ion-icon name="grid-outline"></ion-icon>
+			</button>
+
+		</div>
+
+		<nav class="mobile-navigation-menu  has-scrollbar" data-mobile-menu>
+
+			<div class="menu-top">
+				<h2 class="menu-title">Menu</h2>
+
+				<button class="menu-close-btn" data-mobile-menu-close-btn>
+					<ion-icon name="close-outline"></ion-icon>
+				</button>
+			</div>
+
+			<ul class="mobile-menu-category-list">
+
+				<li class="menu-category">
+					<a href="#" class="menu-title">Home</a>
+				</li>
+
+				<li class="menu-category" th:each="c : ${categorys}">
+
+					<button class="accordion-menu" data-accordion-btn>
+						<p class="menu-title">[[${c.name}]]</p>
+
+						<div>
+							<ion-icon name="add-outline" class="add-icon"></ion-icon>
+							<ion-icon name="remove-outline" class="remove-icon"></ion-icon>
+						</div>
+					</button>
+
+					<ul class="submenu-category-list" data-accordion>
+
+						<li class="submenu-category" th:each="p, iterStat : ${products}"
+							th:if="${p.category == c.name }">
+							<a th:href="@{'/product/'+ ${p.id}}" class="submenu-title">[[${p.title}]]</a>
+						</li>
+
+					</ul>
+
+				</li>
+
+
+
+				<li class="menu-category">
+					<a href="#" class="menu-title">Blog</a>
+				</li>
+
+				<li class="menu-category">
+					<a href="#" class="menu-title">Hot Offers</a>
+				</li>
+
+			</ul>
+
+			<div class="menu-bottom">
+
+
+
+				<ul class="menu-social-container">
+
+					<!--<li>
+						<a href="#" class="social-link">
+							<ion-icon name="logo-facebook"></ion-icon>
+						</a>
+					</li>
+
+					<li>
+						<a href="#" class="social-link">
+							<ion-icon name="logo-twitter"></ion-icon>
+						</a>
+					</li>-->
+
+					<li>
+						<a href="https://www.instagram.com/styling_with_muskan/" class="social-link">
+							<ion-icon name="logo-instagram"></ion-icon>
+						</a>
+					</li>
+
+					<!--<li>
+						<a href="#" class="social-link">
+							<ion-icon name="logo-linkedin"></ion-icon>
+						</a>
+					</li>-->
+
+				</ul>
+
+			</div>
+
+		</nav>
+
+	</header>
+
+
+
+
+
+	<!--
+    - MAIN
+  -->
+
+	<main>
+
+		<!--
+      - BANNER
+    -->
+
+		<div class="banner">
+
+			<div class="container">
+
+				<div class="slider-container has-scrollbar">
+
+					<div class="slider-item">
+
+						<img src="https://stylingwithmuskan.com/uploads/images/products/facial.jpg"
+							alt="women's latest fashion sale" class="banner-img">
+
+						<div class="banner-content">
+
+							<p class="banner-subtitle">Trending services</p>
+
+							<h2 class="banner-title">Women's Beauty care offer's</h2>
+
+							<p class="banner-text">
+								starting at Rs; <b>399</b>.00
+							</p>
+
+							<a href="#" class="banner-btn">Shop now</a>
+
+						</div>
+
+					</div>
+
+					<div class="slider-item">
+
+						<img src="https://stylingwithmuskan.com/uploads/images/products/blowdryer.jpg"
+							alt="modern sunglasses" class="banner-img">
+
+						<div class="banner-content">
+
+							<p class="banner-subtitle">Limited Time Offer</p>
+
+							<h2 class="banner-title">5% Off on Orders Above ₹1500</h2>
+
+							<p class="banner-text" style="color: hsl(353, 100%, 78%);">
+								Hurry! Book Today
+							</p>
+
+							<a href="#" class="banner-btn">Grab Offer</a>
+
+						</div>
+
+					</div>
+
+					<div class="slider-item">
+
+						<img src="./assets/images/banner-3.jpg" alt="new fashion summer sale" class="banner-img">
+
+						<div class="banner-content">
+
+							<p class="banner-subtitle">Limited Time Offer</p>
+
+							<h2 class="banner-title">Beauty Summer Sale</h2>
+
+							<p class="banner-text">
+								Starting at ₹ <b>199</b>.00
+							</p>
+
+							<a href="#" class="banner-btn">Book Now</a>
+
+						</div>
+
+					</div>
+
+				</div>
+
+			</div>
+
+		</div>
+
+
+
+
+
+		<!--
+      - CATEGORY
+    -->
+
+		<div class="category">
+
+			<div class="container">
+
+				<div class="category-item-container has-scrollbar">
+
+					<div class="category-item" th:each="c : ${categorys}">
+
+						<div class="category-img-box">
+							<img th:src="@{'/uploads/images/category/' + ${c.imageName}}" alt="dress & frock"
+								width="30">
+						</div>
+
+						<div class="category-content-box">
+
+							<div class="category-content-flex">
+								<h3 class="category-item-title">[[${c.name}]]</h3>
+
+								<p class="category-item-amount">(53)</p>
+							</div>
+
+							<a th:href="@{'/products?category=' + ${c.name}}" class="category-btn">Show all</a>
+
+						</div>
+
+					</div>
+
+
+
+				</div>
+
+			</div>
+
+		</div>
+
+
+
+
+
+		<!--
+      - PRODUCT
+    -->
+
+		<div class="product-container">
+
+			<div class="container">
+
+
+				<!--
+          - SIDEBAR
+        -->
+
+				<div class="sidebar  has-scrollbar" data-mobile-menu>
+
+					<div class="sidebar-category">
+
+						<div class="sidebar-top">
+							<h2 class="sidebar-title">Category</h2>
+
+							<button class="sidebar-close-btn" data-mobile-menu-close-btn>
+								<ion-icon name="close-outline"></ion-icon>
+							</button>
+						</div>
+
+						<ul class="sidebar-menu-category-list" th:each="c : ${categorys}">
+
+							<li class="sidebar-menu-category">
+
+								<button class="sidebar-accordion-menu" data-accordion-btn>
+
+									<div class="menu-title-flex">
+										<img th:src="@{'/uploads/images/category/' + ${c.imageName}}" alt="clothes"
+											width="20" height="20" class="menu-title-img">
+
+										<p class="menu-title">[[${c.name}]]</p>
+									</div>
+
+									<div>
+										<ion-icon name="add-outline" class="add-icon"></ion-icon>
+										<ion-icon name="remove-outline" class="remove-icon"></ion-icon>
+									</div>
+
+								</button>
+
+								<ul class="sidebar-submenu-category-list" data-accordion>
+
+									<li class="sidebar-submenu-category" th:each="p, iterStat : ${products}"
+										th:if="${p.category == c.name }">
+										<a th:href="@{'/product/'+ ${p.id}}" class="sidebar-submenu-title">
+											<p class="product-name">[[${p.title}]]</p>
+											<data value="300" class="stock" title="Available Stock">300</data>
+										</a>
+									</li>
+
+								</ul>
+
+							</li>
+
+
+						</ul>
+
+					</div>
+
+					<div class="product-showcase">
+
+						<h3 class="showcase-heading">best sellers</h3>
+
+						<div class="showcase-wrapper">
+
+							<div class="showcase-container">
+
+								<div class="showcase" th:each="p, stat : ${products}" th:if="${stat.index < 4}">
+
+									<a href="#" class="showcase-img-box">
+										<img th:src="@{'/uploads/images/products/' + ${p.image}}"
+											alt="baby fabric shoes" width="75" height="75" class="showcase-img">
+									</a>
+
+									<div class="showcase-content">
+
+										<a th:href="@{'/product/'+ ${p.id}}">
+											<h4 class="showcase-title">[[${p.title}]]</h4>
+										</a>
+
+										<div class="showcase-rating">
+											<ion-icon name="star"></ion-icon>
+											<ion-icon name="star"></ion-icon>
+											<ion-icon name="star"></ion-icon>
+											<ion-icon name="star"></ion-icon>
+											<ion-icon name="star"></ion-icon>
+										</div>
+
+										<div class="price-box">
+											<del>[[${p.price}]]</del>
+											<p class="price">[[${p.discountPrice}]]</p>
+										</div>
+
+									</div>
+
+								</div>
+
+
+
+							</div>
+
+						</div>
+
+					</div>
+
+				</div>
+
+
+
+				<div class="product-box">
+
+					<!--
+            - PRODUCT MINIMAL
+          -->
+
+					<div class="product-minimal">
+
+						<div class="product-showcase">
+
+							<h2 class="title">New Arrivals</h2>
+
+							<div class="showcase-wrapper has-scrollbar">
+
+								<div class="showcase-container">
+
+									<div class="showcase" th:each="p, stat : ${products}" th:if="${stat.index < 4}">
+
+										<a th:href="@{'/product/'+ ${p.id}}" class="showcase-img-box">
+											<img th:src="@{'/uploads/images/products/' + ${p.image}}"
+												alt="relaxed short full sleeve t-shirt" width="70" class="showcase-img">
+										</a>
+
+										<div class="showcase-content">
+
+											<a th:href="@{'/product/'+ ${p.id}}">
+												<h4 class="showcase-title">[[${p.title}]]</h4>
+											</a>
+
+											<a href="#" class="showcase-category">[[${p.category}]]</a>
+
+											<div class="price-box">
+												<p class="price">[[${p.discountPrice}]]</p>
+												<del>[[${p.price}]]</del>
+											</div>
+
+										</div>
+
+									</div>
+
+
+
+
+
+
+								</div>
+
+								<div class="showcase-container">
+
+									<div class="showcase" th:each="p, stat : ${products}" th:if="${stat.index < 4}">
+
+										<a th:href="@{'/product/'+ ${p.id}}" class="showcase-img-box">
+											<img th:src="@{'/uploads/images/products/' + ${p.image}}"
+												alt="men yarn fleece full-zip jacket" class="showcase-img" width="70">
+										</a>
+
+										<div class="showcase-content">
+
+											<a th:href="@{'/product/'+ ${p.id}}">
+												<h4 class="showcase-title">[[${p.title}]]</h4>
+											</a>
+
+											<a href="#" class="showcase-category">[[${p.category}]]</a>
+
+											<div class="price-box">
+												<p class="price">[[${p.discountPrice}]]</p>
+												<del>[[${p.price}]]</del>
+											</div>
+
+										</div>
+
+									</div>
+
+
+
+
+
+
+
+								</div>
+
+							</div>
+
+						</div>
+
+						<div class="product-showcase">
+
+							<h2 class="title">Trending</h2>
+
+							<div class="showcase-wrapper  has-scrollbar">
+
+								<div class="showcase-container">
+
+									<div class="showcase" th:each="p, stat : ${products}" th:if="${stat.index < 4}">
+
+										<a th:href="@{'/product/'+ ${p.id}}" class="showcase-img-box">
+											<img th:src="@{'/uploads/images/products/' + ${p.image}}"
+												alt="running & trekking shoes - white" class="showcase-img" width="70">
+										</a>
+
+										<div class="showcase-content">
+
+											<a th:href="@{'/product/'+ ${p.id}}">
+												<h4 class="showcase-title">[[${p.title}]]</h4>
+											</a>
+
+											<a href="#" class="showcase-category">[[${p.category}]]</a>
+
+											<div class="price-box">
+												<p class="price">[[${p.discountPrice}]]</p>
+												<del>[[${p.price}]]</del>
+											</div>
+
+										</div>
+
+									</div>
+
+								</div>
+
+								<div class="showcase-container">
+
+									<div class="showcase" th:each="p, stat : ${products}" th:if="${stat.index < 4}">
+
+										<a href="#" class="showcase-img-box">
+											<img th:src="@{'/uploads/images/products/' + ${p.image}}"
+												alt="air tekking shoes - white" class="showcase-img" width="70">
+										</a>
+
+										<div class="showcase-content">
+
+											<a th:href="@{'/product/'+ ${p.id}}">
+												<h4 class="showcase-title">[[${p.title}]]</h4>
+											</a>
+
+											<a href="#" class="showcase-category">[[${p.category}]]</a>
+
+											<div class="price-box">
+												<p class="price">[[${p.discountPrice}]]</p>
+												<del>[[${p.price}]]</del>
+											</div>
+
+										</div>
+
+									</div>
+
+
+								</div>
+
+							</div>
+
+						</div>
+
+						<div class="product-showcase">
+
+							<h2 class="title">Top Rated</h2>
+
+							<div class="showcase-wrapper  has-scrollbar">
+
+								<div class="showcase-container">
+
+									<div class="showcase" th:each="p, stat : ${products}" th:if="${stat.index < 4}">
+
+										<a th:href="@{'/product/'+ ${p.id}}" class="showcase-img-box">
+											<img th:src="@{'/uploads/images/products/' + ${p.image}}"
+												alt="pocket watch leather pouch" class="showcase-img" width="70">
+										</a>
+
+										<div class="showcase-content">
+
+											<a th:href="@{'/product/'+ ${p.id}}">
+												<h4 class="showcase-title">[[${p.title}]]</h4>
+											</a>
+
+											<a href="#" class="showcase-category">[[${p.category}]]</a>
+
+											<div class="price-box">
+												<p class="price">[[${p.discountPrice}]]</p>
+												<del>[[${p.price}]]</del>
+											</div>
+
+										</div>
+
+									</div>
+
+
+
+								</div>
+
+								<div class="showcase-container">
+
+									<div class="showcase" th:each="p, stat : ${products}" th:if="${stat.index < 4}">
+
+										<a th:href="@{'/product/'+ ${p.id}}" class="showcase-img-box">
+											<img th:src="@{'/uploads/images/products/' + ${p.image}}"
+												alt="platinum zircon classic ring" class="showcase-img" width="70">
+										</a>
+
+										<div class="showcase-content">
+
+											<a th:href="@{'/product/'+ ${p.id}}">
+												<h4 class="showcase-title">[[${p.title}]]</h4>
+											</a>
+
+											<a href="#" class="showcase-category">[[${p.category}]]</a>
+
+											<div class="price-box">
+												<p class="price">[[${p.discountPrice}]]</p>
+												<del>[[${p.price}]]</del>
+											</div>
+
+										</div>
+
+									</div>
+
+
+								</div>
+
+							</div>
+
+						</div>
+
+					</div>
+
+
+
+					<!--
+            - PRODUCT FEATURED
+          -->
+
+					<div class="product-featured" th:each="p, stat : ${products}" th:if="${stat.index < 1}">
+
+						<h2 class="title">Deal of the day</h2>
+
+						<div class="showcase-wrapper has-scrollbar">
+
+							<div class="showcase-container">
+
+								<div class="showcase">
+
+									<div class="showcase-banner">
+										<img th:src="@{'/uploads/images/products/' + ${p.image}}"
+											alt="shampoo, conditioner & facewash packs" class="showcase-img">
+									</div>
+
+									<div class="showcase-content">
+
+										<div class="showcase-rating">
+											<ion-icon name="star"></ion-icon>
+											<ion-icon name="star"></ion-icon>
+											<ion-icon name="star"></ion-icon>
+											<ion-icon name="star"></ion-icon>
+											<ion-icon name="star-outline"></ion-icon>
+										</div>
+
+										<a th:href="@{'/product/'+ ${p.id}}">
+											<h3 class="showcase-title">[[${p.title}]]</h3>
+										</a>
+
+										<p class="showcase-desc">
+											[[${p.description}]]
+										</p>
+
+										<div class="price-box">
+											<p class="price">Rs[[${p.discountPrice}]]</p>
+
+											<del>Rs[[${p.price}]]</del>
+										</div>
+
+										<th:block th:if="${p.stock>0}">
+											<th:block th:if="${user==null}">
+												<a href="/signin"><button class="add-cart-btn">add to cart</button></a>
+												<!--	<a href="/signin" class="btn btn-danger col-md-12">Add To
+																Cart</a>-->
+											</th:block>
+
+											<th:block th:unless="${user==null}">
+												<a th:href="@{'/user/addCart?pid='+${p.id}+'&uid='+${user.id}}"><button
+														class="add-cart-btn">add to cart</button></a>
+												<!--<a th:href="@{'/user/addCart?pid='+${product.id}+'&uid='+${user.id}}"
+																class="btn btn-danger col-md-12">Add To Cart</a>-->
+											</th:block>
+
+										</th:block>
+
+										<div class="showcase-status">
+											<div class="wrapper">
+												<p>
+													already sold: <b>20</b>
+												</p>
+
+												<p>
+													available: <b>40</b>
+												</p>
+											</div>
+
+											<div class="showcase-status-bar"></div>
+										</div>
+
+										<div class="countdown-box">
+
+											<p class="countdown-desc">
+												Hurry Up! Offer ends in:
+											</p>
+
+											<div class="countdown">
+
+												<div class="countdown-content">
+
+													<p class="display-number">29</p>
+
+													<p class="display-text">Days</p>
+
+												</div>
+
+												<div class="countdown-content">
+													<p class="display-number">24</p>
+													<p class="display-text">Hours</p>
+												</div>
+
+												<div class="countdown-content">
+													<p class="display-number">59</p>
+													<p class="display-text">Min</p>
+												</div>
+
+												<div class="countdown-content">
+													<p class="display-number">00</p>
+													<p class="display-text">Sec</p>
+												</div>
+
+											</div>
+
+										</div>
+
+									</div>
+
+								</div>
+
+							</div>
+
+							<div class="showcase-container">
+
+								<div class="showcase">
+
+									<div class="showcase-banner">
+										<img src="./assets/images/products/jewellery-1.jpg"
+											alt="Rose Gold diamonds Earring" class="showcase-img">
+									</div>
+
+									<div class="showcase-content">
+
+										<div class="showcase-rating">
+											<ion-icon name="star"></ion-icon>
+											<ion-icon name="star"></ion-icon>
+											<ion-icon name="star"></ion-icon>
+											<ion-icon name="star-outline"></ion-icon>
+											<ion-icon name="star-outline"></ion-icon>
+										</div>
+
+										<h3 class="showcase-title">
+											<a href="#" class="showcase-title">Rose Gold diamonds Earring</a>
+										</h3>
+
+										<p class="showcase-desc">
+											Lorem ipsum dolor sit amet consectetur Lorem ipsum
+											dolor dolor sit amet consectetur Lorem ipsum dolor
+										</p>
+
+										<div class="price-box">
+											<p class="price">$1990.00</p>
+											<del>$2000.00</del>
+										</div>
+
+										<button class="add-cart-btn">add to cart</button>
+
+										<div class="showcase-status">
+											<div class="wrapper">
+												<p> already sold: <b>15</b> </p>
+
+												<p> available: <b>40</b> </p>
+											</div>
+
+											<div class="showcase-status-bar"></div>
+										</div>
+
+										<div class="countdown-box">
+
+											<p class="countdown-desc">Hurry Up! Offer ends in:</p>
+
+											<div class="countdown">
+												<div class="countdown-content">
+													<p class="display-number">360</p>
+													<p class="display-text">Days</p>
+												</div>
+
+												<div class="countdown-content">
+													<p class="display-number">24</p>
+													<p class="display-text">Hours</p>
+												</div>
+
+												<div class="countdown-content">
+													<p class="display-number">59</p>
+													<p class="display-text">Min</p>
+												</div>
+
+												<div class="countdown-content">
+													<p class="display-number">00</p>
+													<p class="display-text">Sec</p>
+												</div>
+											</div>
+
+										</div>
+
+									</div>
+
+								</div>
+
+							</div>
+
+						</div>
+
+					</div>
+
+
+
+					<!--
+            - PRODUCT GRID
+          -->
+
+					<div class="product-main">
+
+						<h2 class="title">New Products</h2>
+
+						<div class="product-grid">
+
+							<div class="showcase" th:each="p, stat : ${products}">
+
+								<div class="showcase-banner">
+									<a th:href="@{'/product/'+ ${p.id}}">
+										<img th:src="@{'/uploads/images/products/' + ${p.image}}"
+											alt="Mens Winter Leathers Jackets" width="300" class="product-img default">
+										<img th:src="@{'/uploads/images/products/' + ${p.image}}"
+											alt="Mens Winter Leathers Jackets" width="300" class="product-img hover">
+									</a>
+									<p class="showcase-badge">[[${p.discount}]]%</p>
+
+									<div class="showcase-actions">
+
+										<!--<button class="btn-action">
+											<ion-icon name="heart-outline"></ion-icon>
+										</button>-->
+										<th:block th:if="${user==null}">
+											<a href="/signin">
+												<button class="action-btn">
+													<ion-icon name="heart-outline"></ion-icon>
+													<span class="count">0</span>
+												</button></a>
+										</th:block>
+										<th:block th:unless="${user==null}">
+											<a href="/user/cart">
+												<button class="action-btn">
+													<ion-icon name="heart-outline"></ion-icon>
+													<span class="count">0</span>
+												</button></a>
+										</th:block>
+
+
+										<button class="btn-action">
+											<ion-icon name="eye-outline"></ion-icon>
+										</button>
+
+										<button class="btn-action">
+											<ion-icon name="repeat-outline"></ion-icon>
+										</button>
+
+										<th:block th:if="${user==null}">
+											<a href="/signin">
+												<button class="action-btn">
+													<ion-icon name="bag-handle-outline"></ion-icon>
+													<span class="count">0</span>
+												</button></a>
+										</th:block>
+										<th:block th:unless="${user==null}">
+											<a href="/user/user-orders">
+												<button class="action-btn">
+													<ion-icon name="bag-handle-outline"></ion-icon>
+													<span class="count">0</span>
+												</button></a>
+										</th:block>
+
+									</div>
+
+								</div>
+
+								<div class="showcase-content">
+
+									<a href="#" class="showcase-category">[[${p.category}]]</a>
+
+									<a th:href="@{'/product/'+ ${p.id}}">
+										<h3 class="showcase-title">[[${p.title}]]</h3>
+									</a>
+
+									<div class="showcase-rating">
+										<ion-icon name="star"></ion-icon>
+										<ion-icon name="star"></ion-icon>
+										<ion-icon name="star"></ion-icon>
+										<ion-icon name="star-outline"></ion-icon>
+										<ion-icon name="star-outline"></ion-icon>
+									</div>
+
+									<div class="price-box">
+										<p class="price">Rs[[${p.discountPrice}]]</p>
+										<del>Rs[[${p.price}]]</del>
+									</div>
+
+								</div>
+
+							</div>
+
+
+
+						</div>
+
+					</div>
+
+				</div>
+
+			</div>
+
+		</div>
+
+
+
+
+
+		<!--
+      - TESTIMONIALS, CTA & SERVICE
+    -->
+
+		<div>
+
+			<div class="container">
+
+				<div class="testimonials-box">
+
+					<!--
+            - TESTIMONIALS
+          -->
+
+					<div class="testimonial">
+
+						<h2 class="title">testimonial</h2>
+
+						<div class="testimonial-card">
+
+							<img src="./assets/images/muskan.jpg" alt="alan doe" class="testimonial-banner" width="80"
+								height="80">
+
+							<p class="testimonial-name">Muskan Poswal</p>
+
+							<p class="testimonial-title">Founder & CEO, StylingWithMuskan</p>
+
+							<img src="./assets/images/icons/quotes.svg" alt="quotation" class="quotation-img"
+								width="26">
+
+							<p class="testimonial-desc">
+								Every woman deserves the luxury of salon services at home — with comfort, care, and
+								confidence.
+							</p>
+
+						</div>
+
+					</div>
+
+
+
+					<!--
+            - CTA
+          -->
+
+					<div class="cta-container">
+
+						<img src="./assets/images/cta-banner.jpg" alt="summer collection" class="cta-banner">
+
+						<a href="#" class="cta-content">
+
+							<p class="discount">20% Discount</p>
+
+							<h2 class="cta-title">Monsoon Glow Offer</h2>
+
+							<p class="cta-text">Book Any Facial @ ₹499</p>
+
+							<button class="cta-btn">Book Now</button>
+
+						</a>
+
+					</div>
+
+
+
+					<!--
+            - SERVICE
+          -->
+
+					<div class="service">
+
+						<h2 class="title">Our Services</h2>
+
+						<div class="service-container">
+
+							<a href="#" class="service-item">
+
+								<div class="service-icon">
+									<ion-icon name="boat-outline"></ion-icon>
+								</div>
+
+								<div class="service-content">
+
+									<h3 class="service-title">Home Service in 60 Minutes</h3>
+									<p class="service-desc">Across Indore City</p>
+
+								</div>
+
+							</a>
+
+							<a href="#" class="service-item">
+
+								<div class="service-icon">
+									<ion-icon name="rocket-outline"></ion-icon>
+								</div>
+
+								<div class="service-content">
+
+									<h3 class="service-title">Advance Booking Available</h3>
+									<p class="service-desc">Book Your Slot Anytime</p>
+
+								</div>
+
+							</a>
+
+							<a href="#" class="service-item">
+
+								<div class="service-icon">
+									<ion-icon name="call-outline"></ion-icon>
+								</div>
+
+								<div class="service-content">
+
+									<h3 class="service-title">Live Support Available</h3>
+									<p class="service-desc">8AM – 11PM, All Days</p>
+
+								</div>
+
+							</a>
+
+							<a href="#" class="service-item">
+
+								<div class="service-icon">
+									<ion-icon name="arrow-undo-outline"></ion-icon>
+								</div>
+
+								<div class="service-content">
+
+									<h3 class="service-title">Easy Reschedule & Cancellation</h3>
+									<p class="service-desc">Free Reschedule Before 1 Hour</p>
+
+								</div>
+
+							</a>
+
+							<a href="#" class="service-item">
+
+								<div class="service-icon">
+									<ion-icon name="ticket-outline"></ion-icon>
+								</div>
+
+								<div class="service-content">
+
+									<h3 class="service-title">5% Extra Discount</h3>
+									<p class="service-desc">On Bookings Above ₹1500</p>
+
+								</div>
+
+							</a>
+
+						</div>
+
+					</div>
+
+				</div>
+
+			</div>
+
+		</div>
+
+
+
+
+
+		<!--
+      - BLOG
+    -->
+
+		<div class="blog">
+
+			<div class="container">
+
+				<div class="blog-container has-scrollbar">
+
+					<div class="blog-card" th:each="p, stat : ${products}" th:if="${stat.index < 4}">
+
+						<a th:href="@{'/product/'+ ${p.id}}">
+							<img th:src="@{'/uploads/images/products/' + ${p.image}}"
+								alt="Clothes Retail KPIs 2021 Guide for Clothes Executives" width="300"
+								class="blog-banner">
+						</a>
+
+						<div class="blog-content">
+
+							<a href="#" class="blog-category">[[${p.category}]]</a>
+
+							<a th:href="@{'/product/'+ ${p.id}}">
+								<h3 class="blog-title">[[${p.title}]]</h3>
+							</a>
+
+							<p class="blog-meta">
+								By <cite>Mr Admin</cite> / <time datetime="2022-04-06">Apr 06, 2022</time>
+							</p>
+
+						</div>
+
+					</div>
+
+
+				</div>
+
+			</div>
+
+		</div>
+
+	</main>
+
+
+
+
+
+	<!--
+    - FOOTER
+  -->
+
+	<footer>
+
+		<div class="footer-category">
+
+			<div class="container">
+
+				<h2 class="footer-category-title">Brand directory</h2>
+
+				<div class="footer-category-box" th:each="c : ${categorys}">
+
+					<h3 class="category-box-title">[[${c.name}]]</h3>
+
+					<a th:href="@{'/product/'+ ${p.id}}" class="footer-category-link"
+						th:each="p, iterStat : ${products}" th:if="${p.category == c.name }">[[${p.title}]]</a>
+
+
+				</div>
+
+
+
+			</div>
+
+		</div>
+
+		<div class="footer-nav">
+
+			<div class="container">
+
+				<ul class="footer-nav-list">
+
+					<li class="footer-nav-item">
+						<h2 class="nav-title">Popular Categories</h2>
+					</li>
+					<div th:each="c,stat : ${categorys}" th:if="${stat.index < 5}">
+						<li class="footer-nav-item">
+							<a th:href="@{'/products?category='+${c.name}}" class="footer-nav-link">[[${c.name}]]</a>
+						</li>
+
+					</div>
+				</ul>
+
+				<ul class="footer-nav-list">
+
+					<li class="footer-nav-item">
+						<h2 class="nav-title">Services</h2>
+					</li>
+
+					<li class="footer-nav-item" th:each="p, stat : ${products}" th:if="${stat.index < 5}">
+						<a th:href="@{'/product/'+ ${p.id}}" class="footer-nav-link">[[${p.title}]]</a>
+					</li>
+
+
+
+				</ul>
+
+				<ul class="footer-nav-list">
+
+					<li class="footer-nav-item">
+						<h2 class="nav-title">Our Company</h2>
+					</li>
+
+					<li class="footer-nav-item">
+						<a href="#" class="footer-nav-link">Delivery</a>
+					</li>
+
+					<li class="footer-nav-item">
+						<a href="#" class="footer-nav-link">Legal Notice</a>
+					</li>
+
+					<li class="footer-nav-item">
+						<a href="#" class="footer-nav-link">Terms and conditions</a>
+					</li>
+
+					<li class="footer-nav-item">
+						<a href="#" class="footer-nav-link">About us</a>
+					</li>
+
+					<li class="footer-nav-item">
+						<a href="#" class="footer-nav-link">Secure payment</a>
+					</li>
+
+				</ul>
+
+				<!-- <ul class="footer-nav-list">
+        
+          <li class="footer-nav-item">
+            <h2 class="nav-title">Services</h2>
+          </li>
+        
+          <li class="footer-nav-item">
+            <a href="#" class="footer-nav-link">Prices drop</a>
+          </li>
+        
+          <li class="footer-nav-item">
+            <a href="#" class="footer-nav-link">New products</a>
+          </li>
+        
+          <li class="footer-nav-item">
+            <a href="#" class="footer-nav-link">Best sales</a>
+          </li>
+        
+          <li class="footer-nav-item">
+            <a href="#" class="footer-nav-link">Contact us</a>
+          </li>
+        
+          <li class="footer-nav-item">
+            <a href="#" class="footer-nav-link">Sitemap</a>
+          </li>
+        
+        </ul>-->
+
+				<ul class="footer-nav-list">
+
+					<li class="footer-nav-item">
+						<h2 class="nav-title">Contact</h2>
+					</li>
+
+					<li class="footer-nav-item flex">
+						<div class="icon-box">
+							<ion-icon name="location-outline"></ion-icon>
+						</div>
+
+						<address class="content">
+							Indore, M.P.
+						</address>
+					</li>
+
+					<li class="footer-nav-item flex">
+						<div class="icon-box">
+							<ion-icon name="call-outline"></ion-icon>
+						</div>
+
+						<a href="tel:+607936-8058" class="footer-nav-link">(+91) 83497-64176</a>
+					</li>
+
+					<li class="footer-nav-item flex">
+						<div class="icon-box">
+							<ion-icon name="mail-outline"></ion-icon>
+						</div>
+
+						<a href="mailto:example@gmail.com" class="footer-nav-link">muskangurjar77738@gmail.com</a>
+					</li>
+
+				</ul>
+
+				<ul class="footer-nav-list">
+
+					<li class="footer-nav-item">
+						<h2 class="nav-title">Follow Us</h2>
+					</li>
+
+					<li>
+						<ul class="social-link">
+
+							<!--<li class="footer-nav-item">
+								<a href="#" class="footer-nav-link">
+									<ion-icon name="logo-facebook"></ion-icon>
+								</a>
+							</li>
+
+							<li class="footer-nav-item">
+								<a href="#" class="footer-nav-link">
+									<ion-icon name="logo-twitter"></ion-icon>
+								</a>
+							</li>
+
+							<li class="footer-nav-item">
+								<a href="#" class="footer-nav-link">
+									<ion-icon name="logo-linkedin"></ion-icon>
+								</a>
+							</li>-->
+
+							<li class="footer-nav-item">
+								<a href="https://www.instagram.com/styling_with_muskan/" class="footer-nav-link">
+									<ion-icon name="logo-instagram"></ion-icon>
+								</a>
+							</li>
+
+						</ul>
+					</li>
+
+				</ul>
+
+			</div>
+
+		</div>
+
+		<div class="footer-bottom">
+
+			<div class="container">
+
+				<img src="./assets/images/payment.png" alt="payment method" class="payment-img">
+
+				<p class="copyright">
+					Copyright &copy; <a href="#">StylingWithMuskan</a> all rights reserved.
+				</p>
+
+			</div>
+
+		</div>
+
+	</footer>
+
+
+
+
+
+
+	<!--
+    - custom js link
+  -->
+	<script src="./assets/js/script.js"></script>
+
+	<!--
+    - ionicon link
+  -->
+	<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+	<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+</body>
+
+</html>

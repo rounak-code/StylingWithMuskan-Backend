@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Available Time Slots</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <h1>Available Time Slots</h1>
+    
+    <form action="/timeslots/page" method="get">
+        <label for="date">Select Date:</label>
+        <input type="date" id="date" name="date">
+        <button type="submit">Search</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Available</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="slot : ${startTimes}">
+                <td th:text="${slot.startTime}"></td>
+                <td th:text="${slot.endTime}"></td>
+                <td th:text="${slot.available ? 'Yes' : 'No'}"></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

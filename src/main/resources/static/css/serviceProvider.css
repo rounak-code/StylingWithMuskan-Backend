@@ -1,0 +1,21 @@
+/* styles.css */
+
+body {
+    padding-top: 20px;
+}
+
+#sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    height: 100vh;
+    padding: 20px;
+}
+
+#content {
+    margin-left: 250px;
+}
+
+.header h1 {
+    font-size: 24px;
+}

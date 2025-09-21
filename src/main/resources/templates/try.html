@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recharge Wallet</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+        select, input, button {
+            margin: 10px;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background-color: #3399cc;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #287aa9;
+        }
+        .spinner {
+            display: none;
+            margin: 10px auto;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <h1>Recharge Your Wallet</h1>
+    <label for="recharge-amount">Select or Enter Amount (INR):</label>
+    <select id="recharge-amount">
+        <option value="1">₹100</option>
+        <option value="200">₹200</option>
+        <option value="500">₹500</option>
+        <option value="1000">₹1,000</option>
+    </select>
+    <br>
+    <button id="rzp-button">Recharge Wallet</button>
+    <div class="spinner" id="loading-spinner"></div>
+
+	<input type="hidden" id="userId" value="[[${user.id}]]">
+
+	<script>
+	    document.getElementById('rzp-button').onclick = function (e) {
+	        const spinner = document.getElementById('loading-spinner');
+	        spinner.style.display = 'block';
+			
+	        const amount = document.getElementById('recharge-amount').value;
+	        const userId = document.getElementById('userId').value.trim();
+
+	        if (!userId) {
+	            alert("User ID is missing. Please refresh the page and try again.");
+	            spinner.style.display = 'none';
+	            return;
+	        }
+
+	        const encodedUserId = encodeURIComponent(userId);
+
+	        fetch(`/api/payment/create-order?amount=${amount}&currency=INR&receipt=12345&userId=${encodedUserId}`)
+	            .then(response => {
+	                if (!response.ok) throw new Error('Network response was not ok');
+	                return response.json();
+	            })
+	            .then(data => {
+	                const options = {
+	                    key: "rzp_live_RLz34UAgmaUrJA",
+	                    amount: data.amount,
+	                    currency: "INR",
+	                    name: "Styling With Muskan",
+	                    description: "Wallet Recharge",
+	                    order_id: data.orderId,
+	                    handler: function (response) {
+	                        spinner.style.display = 'none';
+	                        alert("Payment Successful!");
+	                        console.log("Payment ID:", response.razorpay_payment_id);
+	                    },
+	                    prefill: {
+	                        name: "Customer Name",
+	                        email: "customer@example.com",
+	                        contact: "9999999999",
+	                    },
+	                    theme: {
+	                        color: "#3399cc",
+	                    },
+	                    modal: {
+	                        ondismiss: function () {
+	                            spinner.style.display = 'none';
+	                            alert("Payment process was cancelled.");
+	                        }
+	                    },
+	                };
+
+	                const rzp = new Razorpay(options);
+	                rzp.open();
+	                e.preventDefault();
+	            })
+	            .catch(error => {
+	                spinner.style.display = 'none';
+	                console.error('Error:', error);
+	                alert("Something went wrong. Please try again.");
+	            });
+	    };
+	</script>
+</body>
+</html>
